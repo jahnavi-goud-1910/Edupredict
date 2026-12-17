@@ -3,6 +3,21 @@
 A student academic risk dashboard that flags students who may need support, using rule-based scoring.
 
 
+
+## Screenshots
+
+### Student Form
+![Student form](form.png)
+
+### Risk Report
+![Risk report](result.png)
+
+### Student Dashboard
+![Student dashboard](student.png)
+
+### Teacher Dashboard
+![Teacher dashboard](teacher.png)
+
 ## Features
 - Separate student and teacher views
 - Internal, lab and assignment marks for five subjects
@@ -27,8 +42,7 @@ HTML, CSS, JavaScript, Chart.js, localStorage
 A score of 60 or more is High risk, 30–59 is Medium, and below 30 is Low.
 
 ## Run Locally
-1. Clone the repository:
-   `git clone https://github.com/jahnavi-goud-1910/Edupredict.git`
+1. Clone the repository: `git clone https://github.com/jahnavi-goud-1910/Edupredict.git`
 2. Open `login.html` in a browser. An internet connection is needed for charts and fonts.
 3. Enter any ID, name and password, then choose Student or Teacher.
 
