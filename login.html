@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPredict — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0f1a;--card:#111827;--border:#1e2d45;--accent:#00d4aa;--accent2:#3b82f6;--text:#e2e8f0;--muted:#64748b;--radius:14px; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .bg-grid{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,212,170,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,0.04) 1px,transparent 1px);background-size:50px 50px;}
+  .glow{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:0.15;pointer-events:none;}
+  .glow-1{background:var(--accent);top:-200px;left:-100px;}
+  .glow-2{background:var(--accent2);bottom:-200px;right:-100px;}
+  .container{position:relative;z-index:1;width:100%;max-width:460px;padding:20px;animation:fadeUp 0.6s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  .brand{text-align:center;margin-bottom:36px;}
+  .brand-icon{width:64px;height:64px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px;box-shadow:0 0 40px rgba(0,212,170,0.3);}
+  .brand h1{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+  .brand h1 span{color:var(--accent);}
+  .brand p{color:var(--muted);font-size:14px;margin-top:6px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:36px;box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+  .role-tabs{display:flex;gap:8px;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:28px;}
+  .role-tab{flex:1;padding:10px;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:14px;border-radius:8px;cursor:pointer;transition:all 0.2s;}
+  .role-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+  .form-group{margin-bottom:20px;}
+  label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase;}
+  input{width:100%;padding:13px 16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:all 0.2s;}
+  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,0.1);}
+  .error-msg{color:#ef4444;font-size:13px;margin-top:6px;display:none;}
+  .btn-login{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#fff;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:8px;}
+  .btn-login:hover{opacity:0.9;transform:translateY(-1px);}
+  .hint{background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.15);border-radius:10px;padding:14px 16px;margin-top:20px;font-size:13px;color:var(--muted);}
+  .hint strong{color:var(--accent);}
+  .footer-note{text-align:center;margin-top:24px;color:var(--muted);font-size:13px;}
+</style>
+<script src="app.js"></script>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="container">
+  <div class="brand">
+    <div class="brand-icon">🎓</div>
+    <h1>Edu<span>Predict</span></h1>
+    <p>Student Performance Predictor & Early Intervention System</p>
+  </div>
+  <div class="card">
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="setRole('student',this)">👨‍🎓 Student</button>
+      <button class="role-tab" onclick="setRole('teacher',this)">👩‍🏫 Teacher</button>
+    </div>
+    <div class="form-group">
+      <label>Student / Staff ID</label>
+      <input type="text" id="userId" placeholder="e.g. STU-101 or TCH-01">
+      <div class="error-msg" id="idError">Please enter your ID</div>
+    </div>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="userName" placeholder="Enter your full name">
+      <div class="error-msg" id="nameError">Please enter your name</div>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••">
+      <div class="error-msg" id="pwError">Please enter your password</div>
+    </div>
+    <button class="btn-login" onclick="handleLogin()">Sign In & Continue →</button>
+    <div class="hint">
+      <strong>Demo:</strong> Enter any ID, Name & Password to proceed. Your data will be used throughout the session.
+    </div>
+  </div>
+  <p class="footer-note">EduPredict v1.0 — Integrated Project II</p>
+</div>
+<script>
+  let currentRole = 'student';
+  function setRole(role, el) {
+    currentRole = role;
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('userId').placeholder = role === 'student' ? 'e.g. STU-101' : 'e.g. TCH-01';
+  }
+  function handleLogin() {
+    const id = clean(document.getElementById('userId').value).toUpperCase();
+    const name = clean(document.getElementById('userName').value);
+    const pw = document.getElementById('password').value.trim();
+    let valid = true;
+    document.getElementById('idError').style.display = id ? 'none' : 'block'; if (!id) valid = false;
+    document.getElementById('nameError').style.display = name ? 'none' : 'block'; if (!name) valid = false;
+    document.getElementById('pwError').style.display = pw ? 'none' : 'block'; if (!pw) valid = false;
+    if (!valid) return;
+    // Save user info
+    localStorage.setItem('edu_role', currentRole);
+    localStorage.setItem('edu_name', name);
+    localStorage.setItem('edu_id', id);
+    if (currentRole === 'student') window.location.href = 'student-form.html';
+    else window.location.href = 'teacher-dashboard.html';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPredict — Submit Data</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0f1a;--card:#111827;--border:#1e2d45;--accent:#00d4aa;--accent2:#3b82f6;--warn:#f59e0b;--text:#e2e8f0;--muted:#64748b;--radius:14px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;}
+  nav{background:var(--card);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
+  .nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;}
+  .nav-brand span{color:var(--accent);}
+  .nav-user{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .page{max-width:860px;margin:0 auto;padding:36px 24px;}
+  .page-header{margin-bottom:32px;}
+  .page-header h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+  .page-header p{color:var(--muted);margin-top:6px;font-size:14px;}
+  .section-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:22px;}
+  .section-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+  .s-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,rgba(0,212,170,0.2),rgba(59,130,246,0.2));display:flex;align-items:center;justify-content:center;font-size:17px;}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+  .form-group{display:flex;flex-direction:column;gap:7px;}
+  .form-group label{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;}
+  .form-group input,.form-group select{padding:11px 14px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:all 0.2s;}
+  .form-group input:focus,.form-group select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,0.1);}
+  .form-group select option{background:var(--card);}
+  .form-group input.error{border-color:#ef4444;}
+  .range-group{display:flex;flex-direction:column;gap:7px;}
+  .range-group label{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;}
+  .range-row{display:flex;align-items:center;gap:12px;}
+  input[type=range]{flex:1;appearance:none;height:6px;background:var(--border);border-radius:3px;outline:none;cursor:pointer;}
+  input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;box-shadow:0 2px 8px rgba(0,212,170,0.4);}
+  .range-val{min-width:50px;text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:14px;font-weight:700;color:var(--accent);}
+  .behavior-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;}
+  .behavior-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;}
+  .behavior-item label{display:block;font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;}
+  .star-rating{display:flex;gap:6px;}
+  .star{font-size:22px;cursor:pointer;opacity:0.25;transition:all 0.15s;}
+  .star.active{opacity:1;}
+  .star:hover{transform:scale(1.2);}
+  .note-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.18);color:var(--accent);border-radius:20px;padding:4px 12px;font-size:12px;margin-bottom:14px;}
+  .btn-row{display:flex;justify-content:flex-end;gap:12px;margin-top:8px;}
+  .btn{padding:13px 28px;border-radius:10px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;}
+  .btn-outline{background:transparent;border:1px solid var(--border);color:var(--muted);}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+  .btn-primary:hover{opacity:0.9;transform:translateY(-1px);}
+  .err-banner{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:20px;display:none;}
+</style>
+<script src="app.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">Edu<span>Predict</span></div>
+  <div class="nav-user"><div class="avatar">👤</div><span id="navName">Student</span></div>
+</nav>
+<div class="page">
+  <div class="page-header">
+    <h2>📋 Submit Your Academic Data</h2>
+    <p>Fill in all fields accurately. The system will predict your risk level based on this data.</p>
+  </div>
+  <div class="err-banner" id="errBanner">⚠️ Please fill in all required fields before submitting.</div>
+
+  <!-- Personal -->
+  <div class="section-card">
+    <div class="section-title"><div class="s-icon">👤</div>Personal & Enrollment Details</div>
+    <div class="form-grid">
+      <div class="form-group"><label>Student ID</label><input type="text" id="f_id" readonly style="opacity:0.5"></div>
+      <div class="form-group"><label>Full Name</label><input type="text" id="f_name" readonly style="opacity:0.5"></div>
+      <div class="form-group"><label>Branch / Department</label>
+        <select id="f_branch">
+          <option value="">-- Select Branch --</option>
+          <option>Computer Science & Engineering</option>
+          <option>Electronics & Communication</option>
+          <option>Mechanical Engineering</option>
+          <option>Civil Engineering</option>
+          <option>Information Technology</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Semester</label>
+        <select id="f_sem">
+          <option value="">-- Select Semester --</option>
+          <option>Semester 1</option><option>Semester 2</option><option>Semester 3</option>
+          <option>Semester 4</option><option>Semester 5</option><option>Semester 6</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Academic Year</label>
+        <select id="f_year">
+          <option value="">-- Select Year --</option>
+          <option>2023-24</option><option>2024-25</option><option>2025-26</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Section</label>
+        <select id="f_section">
+          <option value="">-- Select Section --</option>
+          <option>A</option><option>B</option><option>C</option><option>D</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marks -->
+  <div class="section-card">
+    <div class="section-title"><div class="s-icon">📊</div>Academic Performance Marks</div>
+    <div class="note-tag">📌 Internal assessments are out of 30 | Others are percentage (%)</div>
+    <div class="form-grid">
+      <div class="range-group">
+        <label>Internal Assessment 1 (out of 30)</label>
+        <div class="range-row">
+          <input type="range" id="r_ia1" min="0" max="30" value="0" oninput="updateVal(this,'v_ia1')">
+          <div class="range-val" id="v_ia1">0</div>
+        </div>
+      </div>
+      <div class="range-group">
+        <label>Internal Assessment 2 (out of 30)</label>
+        <div class="range-row">
+          <input type="range" id="r_ia2" min="0" max="30" value="0" oninput="updateVal(this,'v_ia2')">
+          <div class="range-val" id="v_ia2">0</div>
+        </div>
+      </div>
+      <div class="range-group">
+        <label>Assignment Score (%)</label>
+        <div class="range-row">
+          <input type="range" id="r_assign" min="0" max="100" value="0" oninput="updateVal(this,'v_assign')">
+          <div class="range-val" id="v_assign">0</div>
+        </div>
+      </div>
+      <div class="range-group">
+        <label>Attendance (%)</label>
+        <div class="range-row">
+          <input type="range" id="r_att" min="0" max="100" value="0" oninput="updateVal(this,'v_att')">
+          <div class="range-val" id="v_att">0</div>
+        </div>
+      </div>
+      <div class="range-group">
+        <label>Lab Performance (%)</label>
+        <div class="range-row">
+          <input type="range" id="r_lab" min="0" max="100" value="0" oninput="updateVal(this,'v_lab')">
+          <div class="range-val" id="v_lab">0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Behaviour -->
+  <div class="section-card">
+    <div class="section-title"><div class="s-icon">🧠</div>Behavioural Parameters <span style="font-size:12px;color:var(--muted);font-weight:400;margin-left:8px">(click stars to rate)</span></div>
+    <div class="behavior-grid">
+      <div class="behavior-item">
+        <label>Class Participation</label>
+        <div class="star-rating" id="s_participation" data-val="0">
+          <span class="star" data-i="1">⭐</span><span class="star" data-i="2">⭐</span><span class="star" data-i="3">⭐</span><span class="star" data-i="4">⭐</span><span class="star" data-i="5">⭐</span>
+        </div>
+      </div>
+      <div class="behavior-item">
+        <label>Submission Discipline</label>
+        <div class="star-rating" id="s_discipline" data-val="0">
+          <span class="star" data-i="1">⭐</span><span class="star" data-i="2">⭐</span><span class="star" data-i="3">⭐</span><span class="star" data-i="4">⭐</span><span class="star" data-i="5">⭐</span>
+        </div>
+      </div>
+      <div class="behavior-item">
+        <label>Study Regularity</label>
+        <div class="star-rating" id="s_study" data-val="0">
+          <span class="star" data-i="1">⭐</span><span class="star" data-i="2">⭐</span><span class="star" data-i="3">⭐</span><span class="star" data-i="4">⭐</span><span class="star" data-i="5">⭐</span>
+        </div>
+      </div>
+      <div class="behavior-item">
+        <label>Peer Collaboration</label>
+        <div class="star-rating" id="s_collab" data-val="0">
+          <span class="star" data-i="1">⭐</span><span class="star" data-i="2">⭐</span><span class="star" data-i="3">⭐</span><span class="star" data-i="4">⭐</span><span class="star" data-i="5">⭐</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="window.location.href='login.html'">← Back to Login</button>
+    <button class="btn btn-primary" onclick="submitForm()">🤖 Analyse & Predict →</button>
+  </div>
+</div>
+
+<script>
+  // Load user info from login
+  const name = localStorage.getItem('edu_name') || '';
+  const id = localStorage.getItem('edu_id') || '';
+  document.getElementById('navName').textContent = name;
+  document.getElementById('f_id').value = id;
+  document.getElementById('f_name').value = name;
+
+  function updateVal(input, valId) {
+    document.getElementById(valId).textContent = input.value;
+  }
+
+  // Star ratings
+  document.querySelectorAll('.star-rating').forEach(group => {
+    const stars = group.querySelectorAll('.star');
+    stars.forEach((star, idx) => {
+      star.addEventListener('click', () => {
+        group.dataset.val = idx + 1;
+        stars.forEach((s, i) => s.classList.toggle('active', i <= idx));
+      });
+    });
+  });
+
+  function getStarVal(id) {
+    return parseInt(document.getElementById(id).dataset.val) || 0;
+  }
+
+  function submitForm() {
+    // Validate required fields
+    const branch = document.getElementById('f_branch').value;
+    const sem = document.getElementById('f_sem').value;
+    const year = document.getElementById('f_year').value;
+    const section = document.getElementById('f_section').value;
+
+    if (!branch || !sem || !year || !section) {
+      document.getElementById('errBanner').style.display = 'block';
+      window.scrollTo(0, 0);
+      return;
+    }
+    document.getElementById('errBanner').style.display = 'none';
+
+    // Collect all data
+    const data = {
+      id: id,
+      name: name,
+      branch: branch,
+      sem: sem,
+      year: year,
+      section: section,
+      ia1: parseInt(document.getElementById('r_ia1').value),
+      ia2: parseInt(document.getElementById('r_ia2').value),
+      assign: parseInt(document.getElementById('r_assign').value),
+      att: parseInt(document.getElementById('r_att').value),
+      lab: parseInt(document.getElementById('r_lab').value),
+      b_participation: getStarVal('s_participation'),
+      b_discipline: getStarVal('s_discipline'),
+      b_study: getStarVal('s_study'),
+      b_collab: getStarVal('s_collab'),
+      submittedAt: new Date().toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'})
+    };
+
+    // Save to localStorage
+    data.subjects = readSubjects();
+    if (!data.subjects) return;
+    const avg = k => Math.round(data.subjects.reduce((t, s) => t + s[k], 0) / data.subjects.length);
+    data.lab = avg('lab'); data.assign = avg('assign');
+    data.ia1 = data.ia2 = +(data.subjects.reduce((t, s) => t + s.ia, 0) / data.subjects.length).toFixed(1);
+    if (!saveStudent(data)) return;
+
+    // Go to prediction result
+    window.location.href = 'prediction-result.html';
+  }
+</script>
+</body>
+</html>

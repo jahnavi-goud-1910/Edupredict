@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPredict — Teacher Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#0b0f1a;--card:#111827;--border:#1e2d45;--accent:#00d4aa;--accent2:#3b82f6;--warn:#f59e0b;--danger:#ef4444;--text:#e2e8f0;--muted:#64748b;--radius:14px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;}
+  nav{background:var(--card);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
+  .nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;} .nav-brand span{color:var(--accent);}
+  .nav-links{display:flex;gap:6px;}
+  .nav-link{padding:8px 14px;border-radius:8px;color:var(--muted);font-size:14px;transition:all .2s;border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .nav-link:hover{background:rgba(0,212,170,.1);color:var(--accent);}
+  .nav-user{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .page{max-width:1180px;margin:0 auto;padding:32px 24px;}
+  .dash-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px;}
+  .dash-header h2{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;}
+  .dash-header p{color:var(--muted);margin-top:4px;font-size:14px;}
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;}
+  select.filter{padding:9px 13px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;cursor:pointer;}
+  .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px;}
+  @media(max-width:900px){.stats-grid{grid-template-columns:repeat(3,1fr);}}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;}
+  .s-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+  .s-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+  .s-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+  .c-ok{color:var(--accent);}.c-warn{color:var(--warn);}.c-bad{color:var(--danger);}.c-blue{color:var(--accent2);}
+  .grid-charts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:24px;}
+  @media(max-width:900px){.grid-charts{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;}
+  .card-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:16px;}
+  .table-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:22px;}
+  .table-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .table-head h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+  .search-input{padding:8px 13px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:200px;}
+  .search-input:focus{border-color:var(--accent);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;padding:10px 14px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:rgba(0,0,0,.2);border-bottom:1px solid var(--border);}
+  td{padding:12px 14px;border-bottom:1px solid rgba(30,45,69,.4);}
+  tr:last-child td{border:none;} tr:hover td{background:rgba(0,212,170,.03);}
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+  .bg{background:rgba(0,212,170,.15);color:var(--accent);}
+  .by{background:rgba(245,158,11,.15);color:var(--warn);}
+  .br{background:rgba(239,68,68,.15);color:var(--danger);}
+  .mini-bar{height:4px;background:var(--border);border-radius:3px;overflow:hidden;width:60px;display:inline-block;vertical-align:middle;margin-left:5px;}
+  .mini-fill{height:100%;border-radius:3px;}
+  .fg{background:var(--accent);}.fy{background:var(--warn);}.fr{background:var(--danger);}
+  .btn-sm{padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .bv{background:rgba(59,130,246,.15);color:var(--accent2);}
+  .ba{background:rgba(239,68,68,.15);color:var(--danger);margin-left:5px;}
+  .live-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.2);color:var(--accent);border-radius:20px;padding:5px 12px;font-size:12px;margin-bottom:20px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+<script src="app.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">Edu<span>Predict</span></div>
+  <div class="nav-links">
+    <button class="nav-link">Dashboard</button>
+    <button class="nav-link">Reports</button>
+    <button class="nav-link" onclick="logout()">Logout</button>
+  </div>
+  <div class="nav-user"><div class="avatar">👩‍🏫</div><span id="navName">Teacher</span></div>
+</nav>
+
+<div class="page">
+  <div class="dash-header">
+    <div>
+      <h2>👩‍🏫 Teacher Dashboard</h2>
+      <p id="subTitle">Monitoring students — Section A, CSE Sem 3</p>
+    </div>
+    <div class="filter-row">
+      <select class="filter" onchange="filterByRisk(this.value)">
+        <option value="">All Risk Levels</option>
+        <option value="High">High Risk</option>
+        <option value="Medium">Medium Risk</option>
+        <option value="Low">Low Risk</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="live-tag"><span class="dot"></span> Shows submissions saved in this browser, plus demo students</div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="s-label">Total Students</div><div class="s-val c-blue" id="totalCount">—</div><div class="s-sub">In section</div></div>
+    <div class="stat-card"><div class="s-label">High Risk</div><div class="s-val c-bad" id="highCount">—</div><div class="s-sub" id="highPct">—</div></div>
+    <div class="stat-card"><div class="s-label">Medium Risk</div><div class="s-val c-warn" id="medCount">—</div><div class="s-sub" id="medPct">—</div></div>
+    <div class="stat-card"><div class="s-label">Low Risk</div><div class="s-val c-ok" id="lowCount">—</div><div class="s-sub" id="lowPct">—</div></div>
+    <div class="stat-card"><div class="s-label">Avg Attendance</div><div class="s-val c-warn" id="avgAtt">—</div><div class="s-sub">Class average</div></div>
+  </div>
+
+  <div class="grid-charts">
+    <div class="card"><div class="card-title">🥧 Risk Distribution</div><canvas id="dChart" height="220"></canvas></div>
+    <div class="card"><div class="card-title">📊 Avg Scores by Parameter</div><canvas id="bChart" height="220"></canvas></div>
+    <div class="card"><div class="card-title">📈 Attendance Distribution</div><canvas id="lChart" height="220"></canvas></div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3>🎓 Student Performance Monitor</h3>
+      <input class="search-input" placeholder="🔍 Search student..." oninput="filterTable(this.value)">
+    </div>
+    <table>
+      <thead><tr><th>Student</th><th>ID</th><th>Attendance</th><th>IA Avg</th><th>Risk Level</th><th>Risk Score</th><th>Actions</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+Chart.defaults.color = '#64748b';
+Chart.defaults.borderColor = '#1e2d45';
+
+const teacherName = localStorage.getItem('edu_name') || 'Teacher';
+document.getElementById('navName').textContent = teacherName;
+
+
+
+// Sample class data (represents other students in the class)
+const classStudents = [
+  {name:'Anjali Singh',id:'STU-102',att:55,ia1:14,ia2:16,assign:48,lab:60,b_participation:2,b_discipline:2,b_study:2,b_collab:2},
+  {name:'Kiran Reddy',id:'STU-103',att:88,ia1:27,ia2:26,assign:92,lab:90,b_participation:5,b_discipline:5,b_study:5,b_collab:4},
+  {name:'Suresh Patel',id:'STU-104',att:62,ia1:13,ia2:15,assign:45,lab:55,b_participation:2,b_discipline:2,b_study:2,b_collab:3},
+  {name:'Meena Iyer',id:'STU-105',att:90,ia1:28,ia2:27,assign:95,lab:94,b_participation:5,b_discipline:5,b_study:5,b_collab:5},
+  {name:'Arjun Nair',id:'STU-106',att:71,ia1:19,ia2:18,assign:65,lab:70,b_participation:3,b_discipline:3,b_study:3,b_collab:3},
+  {name:'Priya Sharma',id:'STU-107',att:84,ia1:24,ia2:25,assign:82,lab:85,b_participation:4,b_discipline:4,b_study:4,b_collab:4},
+  {name:'Vikram Das',id:'STU-108',att:48,ia1:12,ia2:13,assign:40,lab:50,b_participation:1,b_discipline:2,b_study:1,b_collab:2},
+  {name:'Deepa Rao',id:'STU-109',att:76,ia1:22,ia2:21,assign:74,lab:76,b_participation:4,b_discipline:3,b_study:4,b_collab:3},
+  {name:'Rahul Gupta',id:'STU-110',att:65,ia1:17,ia2:18,assign:60,lab:65,b_participation:3,b_discipline:3,b_study:2,b_collab:3},
+];
+
+// Saved submissions first, then clearly labelled sample students
+const saved = Object.values(get('edu_students', {}));
+let allStudents = [...saved, ...classStudents.filter(c => !saved.some(s => s.id === c.id)).map(c => ({ ...c, name: c.name + ' (demo)' }))];
+
+allStudents = allStudents.map(s => ({ ...s, riskScore: calcRisk(s), riskLevel: calcRisk(s) >= 60 ? 'High' : calcRisk(s) >= 30 ? 'Medium' : 'Low' }));
+
+// Stats
+const high = allStudents.filter(s => s.riskLevel === 'High').length;
+const med = allStudents.filter(s => s.riskLevel === 'Medium').length;
+const low = allStudents.filter(s => s.riskLevel === 'Low').length;
+const total = allStudents.length;
+const avgAtt = Math.round(allStudents.reduce((a, s) => a + s.att, 0) / total);
+
+document.getElementById('totalCount').textContent = total;
+document.getElementById('highCount').textContent = high;
+document.getElementById('highPct').textContent = ((high/total)*100).toFixed(0) + '% of class';
+document.getElementById('medCount').textContent = med;
+document.getElementById('medPct').textContent = ((med/total)*100).toFixed(0) + '% of class';
+document.getElementById('lowCount').textContent = low;
+document.getElementById('lowPct').textContent = ((low/total)*100).toFixed(0) + '% of class';
+document.getElementById('avgAtt').textContent = avgAtt + '%';
+
+// Charts
+new Chart(document.getElementById('dChart'), {
+  type: 'doughnut',
+  data: { labels: ['High Risk','Medium Risk','Low Risk'], datasets: [{ data: [high, med, low], backgroundColor: ['#ef4444','#f59e0b','#00d4aa'], borderWidth: 0, hoverOffset: 6 }] },
+  options: { responsive: true, cutout: '70%', plugins: { legend: { position: 'bottom', labels: { padding: 14 } } } }
+});
+
+const avgIA = (allStudents.reduce((a,s) => a+(s.ia1+s.ia2)/2/30*100, 0)/total).toFixed(1);
+const avgAssign = (allStudents.reduce((a,s) => a+s.assign, 0)/total).toFixed(1);
+const avgLab = (allStudents.reduce((a,s) => a+s.lab, 0)/total).toFixed(1);
+
+new Chart(document.getElementById('bChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Attendance','IA Avg','Assignments','Lab'],
+    datasets: [{ label: 'Class Avg (%)', data: [avgAtt, avgIA, avgAssign, avgLab], backgroundColor: ['#3b82f6','#f59e0b','#00d4aa','#3b82f6','#f59e0b'], borderRadius: 6 }]
+  },
+  options: { responsive: true, scales: { y: { min: 0, max: 100, grid: { color: '#1e2d45' } } }, plugins: { legend: { display: false } } }
+});
+
+// Attendance distribution buckets
+const buckets = [0,0,0,0,0];
+allStudents.forEach(s => {
+  if (s.att < 50) buckets[0]++;
+  else if (s.att < 65) buckets[1]++;
+  else if (s.att < 75) buckets[2]++;
+  else if (s.att < 85) buckets[3]++;
+  else buckets[4]++;
+});
+new Chart(document.getElementById('lChart'), {
+  type: 'bar',
+  data: {
+    labels: ['<50%','50-64%','65-74%','75-84%','85%+'],
+    datasets: [{ label: 'Students', data: buckets, backgroundColor: ['#ef4444','#ef4444','#f59e0b','#00d4aa','#00d4aa'], borderRadius: 6 }]
+  },
+  options: { responsive: true, scales: { y: { min: 0, grid: { color: '#1e2d45' }, ticks: { stepSize: 1 } } }, plugins: { legend: { display: false } } }
+});
+
+// Table
+let currentFilter = '';
+function riskBadge(r) {
+  if (r === 'High') return '<span class="badge br">🔴 High Risk</span>';
+  if (r === 'Medium') return '<span class="badge by">🟡 Medium</span>';
+  return '<span class="badge bg">🟢 Low Risk</span>';
+}
+function attColor(a) { return a >= 75 ? 'fg' : a >= 65 ? 'fy' : 'fr'; }
+function renderTable(data) {
+  document.getElementById('tableBody').innerHTML = data.map(s => {
+    const ia = ((s.ia1+s.ia2)/2).toFixed(1);
+    return `<tr>
+      <td><strong>${s.name}</strong></td>
+      <td style="color:var(--muted)">${s.id}</td>
+      <td>${s.att}% <span class="mini-bar"><span class="mini-fill ${attColor(s.att)}" style="width:${s.att}%"></span></span></td>
+      <td>${ia}/30</td>
+      <td>${riskBadge(s.riskLevel)}</td>
+      <td style="font-weight:700;color:${s.riskScore>60?'#ef4444':s.riskScore>30?'#f59e0b':'#00d4aa'}">${s.riskScore}</td>
+      <td><button class="btn-sm bv" onclick="alert('Viewing profile of ${s.name}')">View</button>${s.riskLevel==='High'?'<button class="btn-sm ba" onclick="alert(\'Alert sent to '+s.name+'\')">Alert</button>':''}</td>
+    </tr>`;
+  }).join('');
+}
+function filterTable(q) {
+  renderTable(allStudents.filter(s => (!currentFilter || s.riskLevel === currentFilter) && (s.name.toLowerCase().includes(q.toLowerCase()) || s.id.toLowerCase().includes(q.toLowerCase()))));
+}
+function filterByRisk(r) { currentFilter = r; filterTable(document.querySelector('.search-input').value); }
+renderTable(allStudents);
+</script>
+</body>
+</html>
