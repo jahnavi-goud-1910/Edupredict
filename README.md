@@ -2,7 +2,7 @@
 
 A student academic risk dashboard that flags students who may need support, using rule-based scoring.
 
-
+**Live demo:** https://edupredict-gray.vercel.app
 
 ## Screenshots
 
