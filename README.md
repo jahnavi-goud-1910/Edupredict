@@ -7,16 +7,16 @@ A student academic risk dashboard that flags students who may need support, usin
 ## Screenshots
 
 ### Student Form
-![Student form](form.png)
+![Student form](files/form.png)
 
 ### Risk Report
-![Risk report](result.png)
+![Risk report](files/result.png)
 
 ### Student Dashboard
-![Student dashboard](student.png)
+![Student dashboard](files/student.png)
 
 ### Teacher Dashboard
-![Teacher dashboard](teacher.png)
+![Teacher dashboard](files/teacher.png)
 
 ## Features
 - Separate student and teacher views
